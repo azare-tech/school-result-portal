@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>School Result Portal</title>
+<style>
+body {
+    font-family: Arial;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    text-align: center;
+}
+
+.container {
+    width: 400px;
+    margin: 80px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px;
+}
+
+button {
+    padding: 10px;
+    background: blue;
+    color: white;
+}
+
+.result {
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>🎓 School Result Portal</h2>
+
+<input type="text" id="studentID" placeholder="Enter ID">
+<button onclick="checkResult()">Check Result</button>
+
+<div class="result" id="output"></div>
+</div>
+
+<script>
+function checkResult() {
+
+    let id = document.getElementById("studentID").value;
+
+    let students = {
+        "1001": {name:"Aliyu Musa", math:75, eng:68, sci:80},
+        "1002": {name:"Aisha Bello", math:85, eng:78, sci:88}
+    };
+
+    if (students[id]) {
+
+        let s = students[id];
+        let total = s.math + s.eng + s.sci;
+        let avg = total / 3;
+
+        let grade;
+        if (avg >= 70) grade = "A";
+        else if (avg >= 60) grade = "B";
+        else if (avg >= 50) grade = "C";
+        else grade = "F";
+
+        document.getElementById("output").innerHTML = `
+            <h3>${s.name}</h3>
+            Math: ${s.math}<br>
+            English: ${s.eng}<br>
+            Science: ${s.sci}<br><br>
+            Total: ${total}<br>
+            Average: ${avg.toFixed(2)}<br>
+            Grade: <b>${grade}</b>
+        `;
+    } else {
+        document.getElementById("output").innerHTML = "Student not found!";
+    }
+}
+</script>
+
+</body>
+</html>
